@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { getProduct, getProducts } from '@/lib/api';
+import { getProduct, getProducts, getProductReviews } from '@/lib/api';
+import ProductReviews from '@/components/ProductReviews';
 
 interface ProductPageProps {
   params: { id: string };
@@ -28,7 +29,10 @@ export async function generateStaticParams() {
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
-  const product = await getProduct(params.id);
+  const [product, reviewsData] = await Promise.all([
+    getProduct(params.id),
+    getProductReviews(params.id),
+  ]);
 
   if (!product) {
     notFound();
@@ -128,6 +132,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </button>
         </div>
       </div>
+
+      {/* Product Reviews Section */}
+      <ProductReviews
+        reviews={reviewsData.reviews}
+        averageRating={reviewsData.averageRating}
+        totalReviews={reviewsData.totalReviews}
+      />
     </div>
   );
 }

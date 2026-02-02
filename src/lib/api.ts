@@ -12,6 +12,24 @@ export interface Product {
   updatedAt?: string;
 }
 
+export interface ProductReview {
+  id: string;
+  productId: string;
+  userId: string;
+  userName: string;
+  rating: number;
+  title: string;
+  comment: string;
+  verified: boolean;
+  createdAt: string;
+}
+
+export interface ReviewsResponse {
+  reviews: ProductReview[];
+  averageRating: number;
+  totalReviews: number;
+}
+
 export interface ProductsResponse {
   products: Product[];
   total: number;
@@ -180,5 +198,19 @@ export async function getCategories(): Promise<string[]> {
     // Return mock categories when API is unavailable
     const categories = Array.from(new Set(mockProducts.map((p) => p.category).filter(Boolean)));
     return categories as string[];
+  }
+}
+
+export async function getProductReviews(productId: string): Promise<ReviewsResponse> {
+  try {
+    const response = await fetchApi<ReviewsResponse>(`/api/v1/products/${productId}/reviews`);
+    return response;
+  } catch {
+    // Return empty response when reviews API is unavailable
+    return {
+      reviews: [],
+      averageRating: 0,
+      totalReviews: 0,
+    };
   }
 }

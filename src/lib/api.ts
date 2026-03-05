@@ -146,7 +146,7 @@ export async function getProducts(options: GetProductsOptions = {}): Promise<Pro
     }
 
     // Handle custom ProductsResponse format
-    return data.products;
+    return (data as any).items;
   } catch {
     // Return mock data when API is unavailable
     let products = [...mockProducts];

@@ -141,8 +141,8 @@ export async function getProducts(options: GetProductsOptions = {}): Promise<Pro
     }
 
     // Handle Spring Boot Page response
-    if ('content' in data) {
-      return data.content;
+    if ('items' in data) {
+      return data.items;
     }
 
     // Handle custom ProductsResponse format

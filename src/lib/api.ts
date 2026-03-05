@@ -175,7 +175,7 @@ export async function getProduct(id: string): Promise<Product | null> {
 
 export async function getCategories(): Promise<string[]> {
   try {
-    return await fetchApi<string[]>('/api/v1/categories');
+    return await fetchApi<string[]>('/api/v1/product-categories');
   } catch {
     // Return mock categories when API is unavailable
     const categories = Array.from(new Set(mockProducts.map((p) => p.category).filter(Boolean)));

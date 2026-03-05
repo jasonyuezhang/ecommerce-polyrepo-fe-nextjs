@@ -165,7 +165,7 @@ export async function getProducts(options: GetProductsOptions = {}): Promise<Pro
 
 export async function getProduct(id: string): Promise<Product | null> {
   try {
-    return await fetchApi<Product>(`/api/v1/products/${id}`);
+    return await fetchApi<Product>(`/api/v1/product/${id}`);
   } catch {
     // Return mock product when API is unavailable
     const product = mockProducts.find((p) => p.id === id);

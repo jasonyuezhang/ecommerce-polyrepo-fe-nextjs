@@ -24,7 +24,7 @@ export function Header() {
               Home
             </Link>
             <Link
-              href="/products"
+              href="/catalog"
               className="text-gray-600 hover:text-primary-600 transition-colors"
             >
               Products
@@ -99,7 +99,7 @@ export function Header() {
                 Home
               </Link>
               <Link
-                href="/products"
+                href="/catalog"
                 className="text-gray-600 hover:text-primary-600 transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
